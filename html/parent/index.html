@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Parent Portal – Educanize School Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/output.css">
+</head>
+<body class="min-h-screen bg-bg font-sans text-text antialiased md:flex" data-portal-role="parent">
+  <div id="portal-backdrop" class="fixed inset-0 z-30 hidden bg-navy/70 md:hidden"></div>
+  <aside id="portal-sidebar" class="fixed inset-y-0 left-0 z-40 flex h-screen w-64 -translate-x-full flex-col overflow-y-auto bg-navy px-3 py-4 text-white transition-transform md:sticky md:top-0 md:translate-x-0" style="transition-duration: var(--adm-slow); transition-timing-function: var(--adm-ease-out);">
+    <a href="./index.html#my-children" class="mb-5 flex items-center gap-2 px-2 py-2 text-xl font-extrabold tracking-tight text-white">
+      <span aria-hidden="true" class="text-2xl">🎓</span><span>Educ<span class="text-success">anize</span></span>
+    </a>
+    <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-widest text-white/50">Parent portal</p>
+    <nav id="portal-navigation" class="flex-1 space-y-1" aria-label="Parent navigation"></nav>
+  </aside>
+  <main class="min-h-screen min-w-0 flex-1">
+    <header class="sticky top-0 z-20 flex min-h-17 items-center gap-3 border-b border-border bg-bg/95 px-4 py-3 backdrop-blur sm:px-6 lg:px-8">
+      <button id="portal-menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-input text-text hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <div class="min-w-0 flex-1">
+        <p id="portal-page-title" class="truncate text-sm font-semibold">Parent Portal</p>
+      </div>
+      <div class="min-w-0 text-right">
+        <p id="portal-user-name" class="truncate text-xs font-semibold sm:text-sm"></p>
+        <p id="portal-user-role" class="truncate text-[10px] capitalize text-muted sm:text-xs"></p>
+      </div>
+    </header>
+    <section id="portal-content" class="adm-page-content adm-motion-content min-w-0 px-4 py-5 sm:px-6 lg:px-8" aria-live="polite"></section>
+  </main>
+  <script src="../../js/session.js"></script>
+  <script src="../../js/portal.js"></script>
+</body>
+</html>

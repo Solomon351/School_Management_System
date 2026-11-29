@@ -1,4 +1,6 @@
 (function () {
+  let currentUser = null;
+
   function loadAdminAnimationStylesheet() {
     const existingStylesheet = document.querySelector('link[data-adm-animations]');
     if (existingStylesheet) return existingStylesheet;
@@ -18,6 +20,80 @@
     }, { once: true });
     document.head.append(stylesheet);
     return stylesheet;
+  }
+
+  function loadSessionHelper() {
+    if (window.eduSession) return Promise.resolve();
+    const outputStylesheet = document.querySelector('link[rel="stylesheet"][href$="output.css"]');
+    if (!outputStylesheet) return Promise.reject(new Error('The session helper could not load because output.css is missing.'));
+
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = new URL('../js/session.js', outputStylesheet.href).href;
+      script.addEventListener('load', resolve, { once: true });
+      script.addEventListener('error', () => reject(new Error('The session helper failed to load.')), { once: true });
+      document.head.append(script);
+    });
+  }
+
+  function showAccessError(message) {
+    document.body.innerHTML = `
+      <main class="flex min-h-screen items-center justify-center bg-bg px-4 font-sans text-text">
+        <p class="max-w-lg rounded-card border border-danger/20 bg-card p-5 text-sm text-danger" role="alert">${escapeHtml(message)}</p>
+      </main>`;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[character]);
+  }
+
+  async function verifyAdminSession() {
+    if (!window.eduSession.getToken()) {
+      window.location.replace('../login.html');
+      return false;
+    }
+
+    try {
+      const { response, payload } = await window.eduSession.request('/auth/me');
+      if (response.status === 401) {
+        window.eduSession.clearToken();
+        window.location.replace('../login.html');
+        return false;
+      }
+      if (!response.ok || !payload || payload.success !== true || !payload.data || !payload.data.user) {
+        throw new Error((payload && payload.message) || 'Unable to verify your session.');
+      }
+
+      currentUser = payload.data.user;
+      if (currentUser.mustChangePassword) {
+        window.location.replace('../change-password.html');
+        return false;
+      }
+      if (currentUser.role !== 'admin') {
+        const destinations = {
+          student: '../student/index.html',
+          teacher: '../teacher/index.html',
+          parent: '../parent/index.html'
+        };
+        if (destinations[currentUser.role]) {
+          window.location.replace(destinations[currentUser.role]);
+        } else {
+          window.eduSession.clearToken();
+          window.location.replace('../login.html');
+        }
+        return false;
+      }
+      return true;
+    } catch (error) {
+      showAccessError(error.message || 'Unable to verify your session.');
+      return false;
+    }
   }
 
   const navigationItems = [
@@ -44,21 +120,12 @@
     </svg>`;
 
   function getAdminName() {
-    const storedName = localStorage.getItem('userName')
+    const storedName = (currentUser && currentUser.name)
+      || localStorage.getItem('userName')
       || localStorage.getItem('name')
       || localStorage.getItem('fullName');
 
     return storedName && storedName.trim() ? storedName.trim() : 'Admin';
-  }
-
-  function escapeHtml(value) {
-    return value.replace(/[&<>"']/g, (character) => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    })[character]);
   }
 
   function currentPage() {
@@ -177,11 +244,29 @@
             </span>
             <div class="min-w-0 max-w-18 sm:max-w-none">
               <p class="truncate text-xs font-semibold text-text sm:text-sm">${adminName}</p>
-              <p class="truncate text-[10px] text-muted sm:text-xs">Super Admin</p>
+              <p class="truncate text-[10px] text-muted sm:text-xs">${currentUser ? escapeHtml(currentUser.role) : 'Admin'}</p>
             </div>
           </div>
+          <button id="admin-logout-button" type="button"
+            class="ml-2 rounded-input px-3 py-2 text-xs font-semibold text-muted transition-colors hover:bg-card hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm">
+            Logout
+          </button>
         </div>
       </header>`;
+
+    document.getElementById('admin-logout-button').addEventListener('click', async () => {
+      let logoutError = '';
+      try {
+        const { response, payload } = await window.eduSession.request('/auth/logout', { method: 'POST' });
+        if (!response.ok) logoutError = (payload && payload.message) || 'The server could not end this session.';
+      } catch (error) {
+        logoutError = error.message || 'Could not contact the server to end this session.';
+      } finally {
+        window.eduSession.clearToken();
+      }
+      if (logoutError) window.alert(logoutError);
+      window.location.replace('../login.html');
+    });
 
     const sidebar = document.getElementById('admin-sidebar-panel');
     const menuButton = document.getElementById('admin-menu-button');
@@ -370,9 +455,19 @@
     observer.observe(pageContent, { childList: true, subtree: true });
   }
 
+  async function initializeAdminLayout() {
+    try {
+      await loadSessionHelper();
+    } catch (error) {
+      showAccessError(error.message);
+      return;
+    }
+    if (await verifyAdminSession()) injectLayout();
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectLayout);
+    document.addEventListener('DOMContentLoaded', initializeAdminLayout);
   } else {
-    injectLayout();
+    initializeAdminLayout();
   }
 })();

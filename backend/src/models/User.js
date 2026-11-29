@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     trim: true,
-    maxlength: 120
+    maxlength: 160
   },
   email: {
     type: String,
@@ -27,11 +27,15 @@ const userSchema = new mongoose.Schema({
   },
   loginId: {
     type: String,
-    required: true,
     trim: true,
     uppercase: true,
-    maxlength: 80,
-    unique: true
+    maxlength: 254,
+    unique: true,
+    sparse: true
+  },
+  tokenVersion: {
+    type: Number,
+    default: 0
   },
   passwordHash: {
     type: String,
@@ -59,6 +63,16 @@ const userSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+
+userSchema.index(
+  { email: 1 },
+  {
+    name: 'user_email_unique_ci',
+    unique: true,
+    sparse: true,
+    collation: { locale: 'en', strength: 2 }
+  }
+);
 
 userSchema.methods.comparePassword = function comparePassword(password) {
   return bcrypt.compare(password, this.passwordHash);

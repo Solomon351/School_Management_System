@@ -7,7 +7,9 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "seed:admin": "node src/seed/admin.js"
+    "seed:admin": "node src/seed/admin.js",
+    "fix:regno": "node src/seed/fixRegNo.js",
+    "check:phones": "node src/seed/findDuplicatePhones.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

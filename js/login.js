@@ -37,11 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let message = '';
 
     if (!value) {
-      message = input === identifier ? 'ID or email is required.' : 'Password is required.';
+      message = input === identifier ? 'ID, email, or phone is required.' : 'Password is required.';
     } else if (input === identifier) {
       const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       const isSchoolId = /^(STU|TCH)-\d+$/i.test(value);
-      if (!isEmail && !isSchoolId) message = 'Enter a valid ID or email address.';
+      const phone = value.replace(/[\s\-()[\]]/g, '');
+      const isPhone = /^(?:0\d{10}|\+?234\d{10})$/.test(phone);
+      if (!isEmail && !isSchoolId && !isPhone) {
+        message = 'Enter a valid ID, email address, or phone number.';
+      }
     }
 
     return setFieldError(input, message);

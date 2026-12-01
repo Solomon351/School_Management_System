@@ -8,7 +8,7 @@ function getJwtSecret() {
 
 function createAccessToken(user) {
   return jwt.sign(
-    { role: user.role },
+    { role: user.role, tv: user.tokenVersion },
     getJwtSecret(),
     {
       subject: String(user._id),

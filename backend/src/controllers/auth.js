@@ -1,6 +1,10 @@
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const { createAccessToken } = require('../utils/jwt');
+const { hashPassword, validatePassword } = require('../utils/passwords');
+const normalizePhone = require('../utils/normalizePhone');
+
+const emailCollation = { locale: 'en', strength: 2 };
 
 function createHttpError(status, message) {
   const error = new Error(message);
@@ -22,10 +26,20 @@ function publicUser(user) {
 
 function normalizeIdentifier(identifier) {
   const value = identifier.trim();
+  const isPhoneIdentifier = /^[+\d\s\-()[\]]+$/.test(value) && /\d/.test(value);
+  let phone = '';
+  if (isPhoneIdentifier) {
+    try {
+      phone = normalizePhone(value, 'Login identifier');
+    } catch (error) {
+      if (error.status !== 400) throw error;
+    }
+  }
   return {
     email: value.toLowerCase(),
     loginId: value.toUpperCase(),
-    phone: value
+    phone,
+    isPhoneIdentifier
   };
 }
 
@@ -35,23 +49,37 @@ async function login(req, res, next) {
     const password = req.body && req.body.password;
 
     if (typeof identifier !== 'string' || !identifier.trim() || typeof password !== 'string' || !password) {
-      throw createHttpError(400, 'ID or email and password are required.');
+      throw createHttpError(400, 'ID, email, or phone and password are required.');
     }
     if (identifier.length > 254 || Buffer.byteLength(password, 'utf8') > 72) {
       throw createHttpError(400, 'Login details are not valid.');
     }
 
     const values = normalizeIdentifier(identifier);
-    const user = await User.findOne({
+    if (values.isPhoneIdentifier && !values.phone) {
+      throw createHttpError(401, 'Invalid login details');
+    }
+    const matches = await User.find({
+      status: 'active',
       $or: [
-        { email: values.email },
-        { loginId: values.loginId },
-        { phone: values.phone }
+        {
+          loginId: values.loginId,
+          ...(values.isPhoneIdentifier ? { role: { $ne: 'student' } } : {})
+        },
+        ...(!values.isPhoneIdentifier
+          ? [{ email: values.email, role: { $ne: 'student' } }]
+          : []),
+        ...(values.phone ? [{ phone: values.phone, role: { $ne: 'student' } }] : [])
       ]
-    }).select('+passwordHash');
+    }).collation(emailCollation).select('+passwordHash');
 
-    if (!user || user.status !== 'active' || !(await user.comparePassword(password))) {
-      throw createHttpError(401, 'The ID, email, or password is incorrect.');
+    if (matches.length > 1) {
+      console.warn('Login identifier matched more than one active user.');
+      throw createHttpError(401, 'Invalid login details');
+    }
+    const user = matches[0];
+    if (!user || !(await user.comparePassword(password))) {
+      throw createHttpError(401, 'Invalid login details');
     }
 
     const token = createAccessToken(user);
@@ -88,29 +116,55 @@ async function changePassword(req, res, next) {
     if (Buffer.byteLength(currentPassword, 'utf8') > 72) {
       throw createHttpError(400, 'Current password is not valid.');
     }
-    if (Buffer.byteLength(newPassword, 'utf8') > 72) {
-      throw createHttpError(400, 'New password must be no more than 72 bytes.');
-    }
-    if (newPassword.length < 8) {
-      throw createHttpError(400, 'New password must be at least 8 characters long.');
-    }
-
     const user = await User.findById(req.user._id).select('+passwordHash');
     if (!user || !(await bcrypt.compare(currentPassword, user.passwordHash))) {
       throw createHttpError(401, 'Current password is incorrect.');
     }
+    validatePassword(newPassword, {
+      currentPassword,
+      loginId: user.loginId,
+      email: user.email
+    });
 
-    user.passwordHash = await bcrypt.hash(newPassword, 12);
-    user.mustChangePassword = false;
-    await user.save();
+    const updatedUser = await User.findOneAndUpdate(
+      { _id: user._id, passwordHash: user.passwordHash },
+      {
+        $set: {
+          passwordHash: await hashPassword(newPassword),
+          mustChangePassword: false
+        },
+        $inc: { tokenVersion: 1 }
+      },
+      { new: true }
+    );
+    if (!updatedUser) {
+      throw createHttpError(401, 'Current password is incorrect.');
+    }
 
     res.json({
       success: true,
-      data: { user: publicUser(user) }
+      data: {
+        token: createAccessToken(updatedUser),
+        user: {
+          id: String(updatedUser._id),
+          name: updatedUser.name,
+          role: updatedUser.role,
+          mustChangePassword: false
+        }
+      }
     });
   } catch (error) {
     next(error);
   }
 }
 
-module.exports = { changePassword, getMe, login };
+async function logout(req, res, next) {
+  try {
+    await User.updateOne({ _id: req.user._id }, { $inc: { tokenVersion: 1 } });
+    res.json({ success: true, message: 'Signed out' });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { changePassword, getMe, login, logout };

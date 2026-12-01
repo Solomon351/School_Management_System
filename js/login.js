@@ -65,6 +65,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return Number.isNaN(date) ? 0 : Math.max(0, Math.ceil((date - Date.now()) / 1000));
   }
 
+    if (!value) {
+      message = input === identifier ? 'ID, email, or phone is required.' : 'Password is required.';
+    } else if (input === identifier) {
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const isSchoolId = /^(STU|TCH)-\d+$/i.test(value);
+      const phone = value.replace(/[\s\-()[\]]/g, '');
+      const isPhone = /^(?:0\d{10}|\+?234\d{10})$/.test(phone);
+      if (!isEmail && !isSchoolId && !isPhone) {
+        message = 'Enter a valid ID, email address, or phone number.';
+      }
   function startRateLimit(seconds) {
     window.clearInterval(retryTimer);
     retryTimer = undefined;

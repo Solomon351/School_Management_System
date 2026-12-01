@@ -17,13 +17,26 @@ async function authenticate(req, res, next) {
     if (!user || user.status !== 'active') {
       return res.status(401).json({ success: false, message: 'This account is not available.' });
     }
+    if (!Number.isInteger(payload.tv) || payload.tv !== user.tokenVersion) {
+      return res.status(401).json({
+        success: false,
+        message: 'Your session has expired. Please log in again.'
+      });
+    }
 
     req.user = user;
-    if (user.mustChangePassword && !['/me', '/change-password'].includes(req.path)) {
-      return res.status(403).json({
-        success: false,
-        message: 'Change your password before continuing.'
-      });
+    if (user.mustChangePassword) {
+      const allowedDuringPasswordChange = (
+        (req.method === 'GET' && req.path === '/me')
+        || (req.method === 'POST' && ['/change-password', '/logout'].includes(req.path))
+      );
+      if (!allowedDuringPasswordChange) {
+        return res.status(403).json({
+          success: false,
+          message: 'You must change your password first.',
+          mustChangePassword: true
+        });
+      }
     }
     return next();
   } catch (error) {

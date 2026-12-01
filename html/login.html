@@ -17,9 +17,7 @@
             <span class="text-2xl" aria-hidden="true">🎓</span>
             <span>Educ<span class="text-emerald-500">anize</span></span>
         </a>
-        <a href="../signup.html" class="text-xs font-semibold text-white/80 hover:text-white transition-colors bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-input">
-            Sign Up
-        </a>
+        <span class="text-xs font-semibold text-white/70">School portals</span>
     </header>
 
     <!-- Main Split-Screen Container -->
@@ -82,6 +80,14 @@
                     <div class="mb-6 anim-fade-up-8" style="--delay: 200ms;">
                         <h2 class="text-2xl font-bold text-text tracking-tight mb-1.5">Log in to your account</h2>
                         <p class="text-muted text-xs sm:text-sm">Enter your ID, email, or phone number and password to continue.</p>
+                        <p class="text-muted text-xs sm:text-sm">Choose your account type, then enter the identifier registered with your school.</p>
+                    </div>
+
+                    <div class="mb-5 grid grid-cols-4 gap-1 rounded-input bg-bg p-1" role="tablist" aria-label="Account type">
+                        <button type="button" class="login-role-tab rounded-input px-2 py-2 text-xs font-semibold text-muted transition-colors" data-role="admin" role="tab" aria-selected="false">Admin</button>
+                        <button type="button" class="login-role-tab rounded-input bg-primary px-2 py-2 text-xs font-semibold text-white transition-colors" data-role="student" role="tab" aria-selected="true">Student</button>
+                        <button type="button" class="login-role-tab rounded-input px-2 py-2 text-xs font-semibold text-muted transition-colors" data-role="teacher" role="tab" aria-selected="false">Teacher</button>
+                        <button type="button" class="login-role-tab rounded-input px-2 py-2 text-xs font-semibold text-muted transition-colors" data-role="parent" role="tab" aria-selected="false">Parent</button>
                     </div>
 
                     <div id="formAlert" class="hidden" role="alert" aria-live="polite">
@@ -95,13 +101,16 @@
                         <div class="anim-fade-up-8" style="--delay: 1000ms;">
                             <label for="email-address" class="block text-xs font-semibold text-text mb-1.5">
                                 ID, email, or phone <span class="text-danger" aria-hidden="true">*</span>
+                            <label id="identifier-label" for="email-address" class="block text-xs font-semibold text-text mb-1.5">
+                                Student ID <span class="text-danger" aria-hidden="true">*</span>
                             </label>
                             <input
                                 id="email-address"
-                                name="email"
+                                name="identifier"
                                 type="text"
                                 autocomplete="username"
                                 placeholder="e.g. STU-0001, TCH-001, you@email.com or +2348012345678"
+                                placeholder="e.g. EDU/2026/0047"
                                 class="w-full px-3.5 py-2.5 rounded-input border border-border bg-bg text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-muted/60"
                                 aria-required="true"
                             />
@@ -140,14 +149,6 @@
                             <p id="password-error" class="hidden text-danger text-xs mt-1.5 font-medium" role="alert"></p>
                         </div>
 
-                        <div class="flex items-center justify-between gap-3 anim-fade-up-8" style="--delay: 1240ms;">
-                            <div class="flex items-center min-w-0">
-                                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 flex-shrink-0 rounded border-border text-primary focus:ring-primary">
-                                <label for="remember-me" class="ml-2 block text-xs sm:text-sm text-text">Remember me</label>
-                            </div>
-                            <a href="../forgot-password.html" class="text-xs sm:text-sm font-medium text-primary hover:text-primary/80 whitespace-nowrap">Forgot password?</a>
-                        </div>
-
                         <div class="pt-2 anim-fade-up-8" style="--delay: 1360ms;">
                             <button
                                 id="submitBtn"
@@ -159,8 +160,7 @@
                         </div>
 
                         <p class="text-center text-xs sm:text-sm font-medium text-muted pt-2 anim-fade-up-8" style="--delay: 1480ms;">
-                            Don't have an account?
-                            <a href="../signup.html" class="font-semibold text-primary hover:underline transition-colors ml-1 focus:outline-none focus:ring-1 focus:ring-primary rounded">Sign up</a>
+                            Accounts are created by your school administrator.
                         </p>
                     </form>
                 </div>
@@ -173,6 +173,7 @@
 
     <!-- Shared Footer Script -->
     <script src="../js/footer.js"></script>
+    <script src="../js/session.js"></script>
     <script src="../js/login.js"></script>
 </body>
 </html>

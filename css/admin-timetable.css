@@ -1,0 +1,282 @@
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.adm-page-content button {
+  min-height: 44px;
+}
+
+.timetable-day-picker {
+  display: none;
+}
+
+.timetable-grid-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timetable-grid {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.timetable-grid th,
+.timetable-grid td {
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  padding: 0.65rem;
+  vertical-align: middle;
+}
+
+.timetable-grid tr > :last-child {
+  border-right: 0;
+}
+
+.timetable-grid tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.timetable-grid thead th {
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.timetable-grid thead th:first-child,
+.timetable-grid tbody th {
+  width: 8.5rem;
+}
+
+.timetable-grid tbody th {
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.timetable-cell {
+  display: flex;
+  width: 100%;
+  min-height: 4.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: var(--radius-input);
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+}
+
+.timetable-cell-filled {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 7%, var(--color-card));
+}
+
+.timetable-cell-filled:hover {
+  border-color: var(--color-primary);
+}
+
+.timetable-cell-empty {
+  border: 1px dashed var(--color-border);
+  color: var(--color-muted);
+}
+
+.timetable-cell-empty:hover {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-card));
+  color: var(--color-primary);
+}
+
+.timetable-break th,
+.timetable-break td {
+  background: color-mix(in srgb, var(--color-bg) 75%, var(--color-card));
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.timetable-dialog {
+  width: min(100% - 2rem, 36rem);
+  max-width: 36rem;
+  max-height: min(90vh, 52rem);
+  overflow: hidden;
+}
+
+.timetable-dialog::backdrop {
+  background: rgb(10 27 77 / 58%);
+}
+
+.timetable-form {
+  display: flex;
+  min-height: 0;
+  max-height: inherit;
+  flex-direction: column;
+}
+
+.timetable-form-actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .timetable-day-picker {
+    display: flex;
+  }
+
+  .timetable-grid {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .timetable-grid thead th:first-child,
+  .timetable-grid tbody th {
+    width: 6rem;
+  }
+
+  .timetable-grid[data-selected-day="Monday"] [data-day-column]:not([data-day-column="Monday"]),
+  .timetable-grid[data-selected-day="Tuesday"] [data-day-column]:not([data-day-column="Tuesday"]),
+  .timetable-grid[data-selected-day="Wednesday"] [data-day-column]:not([data-day-column="Wednesday"]),
+  .timetable-grid[data-selected-day="Thursday"] [data-day-column]:not([data-day-column="Thursday"]),
+  .timetable-grid[data-selected-day="Friday"] [data-day-column]:not([data-day-column="Friday"]) {
+    display: none;
+  }
+
+  .timetable-grid th,
+  .timetable-grid td {
+    padding: 0.45rem;
+  }
+
+  .timetable-cell {
+    min-height: 4.5rem;
+    padding: 0.5rem;
+  }
+
+  .timetable-dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .timetable-form {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .timetable-form-actions {
+    position: sticky;
+    bottom: 0;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    max-width: none;
+    overflow: visible;
+    background: #fff !important;
+    color: #111827 !important;
+  }
+
+  #admin-sidebar,
+  #admin-header,
+  #site-footer,
+  .timetable-day-picker,
+  #timetable-add,
+  #timetable-print,
+  #timetable-feedback,
+  #timetable-loading,
+  #timetable-empty,
+  .timetable-dialog,
+  .timetable-grid-panel > div:first-child p {
+    display: none !important;
+  }
+
+  body,
+  main,
+  [data-timetable-page],
+  [data-timetable-page] > div,
+  #timetable-grid-panel:not(.hidden) {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  [data-timetable-page] > div > div:first-child {
+    margin-bottom: 10px !important;
+    border: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  #timetable-session {
+    color: #374151 !important;
+  }
+
+  .timetable-grid-scroll {
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .timetable-grid {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+    color: #111827 !important;
+  }
+
+  .timetable-grid [data-day-column] {
+    display: table-cell !important;
+  }
+
+  .timetable-grid th,
+  .timetable-grid td,
+  .timetable-cell,
+  .timetable-break th,
+  .timetable-break td {
+    border: 1px solid #9ca3af !important;
+    background: #fff !important;
+    color: #111827 !important;
+    print-color-adjust: exact;
+  }
+
+  .timetable-cell {
+    min-height: 0 !important;
+    padding: 6px !important;
+  }
+}

@@ -5,20 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const alert = document.getElementById('formAlert');
   const alertText = document.getElementById('formAlertText');
   const submitButton = document.getElementById('submitBtn');
-  const tabs = [...document.querySelectorAll('.login-role-tab')];
-  const label = document.getElementById('identifier-label');
   const togglePassword = document.getElementById('togglePassword');
-  const roleLabels = {
-    admin: ['Email, phone or login ID', 'Email address, phone number or login ID'],
-    student: ['Student ID', 'e.g. EDU/2026/0047'],
-    teacher: ['Email, phone or login ID', 'Email address, phone number or login ID'],
-    parent: ['Email, phone or login ID', 'Email address, phone number or login ID']
-  };
-  let selectedRole = 'student';
   let retryTimer;
   let rateLimited = false;
 
-  if (!form || !identifier || !password || !window.eduSession) return;
+  if (!form || !identifier || !password || !alert || !alertText || !submitButton || !window.eduSession) return;
 
   function showMessage(message) {
     alertText.textContent = message;
@@ -29,22 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function hideMessage() {
     alert.classList.add('hidden');
     alertText.textContent = '';
-  }
-
-  function setRole(role) {
-    selectedRole = role;
-    const [fieldLabel, placeholder] = roleLabels[role];
-    label.firstChild.textContent = `${fieldLabel} `;
-    identifier.placeholder = placeholder;
-    identifier.autocomplete = role === 'student' ? 'username' : 'username';
-    tabs.forEach(tab => {
-      const active = tab.dataset.role === role;
-      tab.classList.toggle('bg-primary', active);
-      tab.classList.toggle('text-white', active);
-      tab.classList.toggle('text-muted', !active);
-      tab.setAttribute('aria-selected', String(active));
-    });
-    hideMessage();
   }
 
   function portalPath(role) {
@@ -65,16 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return Number.isNaN(date) ? 0 : Math.max(0, Math.ceil((date - Date.now()) / 1000));
   }
 
-    if (!value) {
-      message = input === identifier ? 'ID, email, or phone is required.' : 'Password is required.';
-    } else if (input === identifier) {
-      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-      const isSchoolId = /^(STU|TCH)-\d+$/i.test(value);
-      const phone = value.replace(/[\s\-()[\]]/g, '');
-      const isPhone = /^(?:0\d{10}|\+?234\d{10})$/.test(phone);
-      if (!isEmail && !isSchoolId && !isPhone) {
-        message = 'Enter a valid ID, email address, or phone number.';
-      }
   function startRateLimit(seconds) {
     window.clearInterval(retryTimer);
     retryTimer = undefined;
@@ -88,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let remaining = seconds;
     submitButton.disabled = true;
+    submitButton.textContent = 'Log In';
     showMessage(`Too many attempts, try later. Please wait ${remaining} seconds.`);
     retryTimer = window.setInterval(() => {
       remaining -= 1;
@@ -103,8 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1000);
   }
 
-  tabs.forEach(tab => tab.addEventListener('click', () => setRole(tab.dataset.role)));
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (rateLimited) return;
@@ -112,13 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const identifierValue = identifier.value.trim();
     if (!identifierValue || !password.value) {
-      showMessage('Enter your ID and password.');
-      return;
-    }
-    const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifierValue);
-    const looksLikePhone = /^\+?[\d\s()-]{7,}$/.test(identifierValue);
-    if (selectedRole === 'student' && (looksLikeEmail || looksLikePhone)) {
-      showMessage('Enter your Student ID only (for example, EDU/2026/0047).');
+      showMessage(!identifierValue ? 'Enter your ID, email, or phone number.' : 'Enter your password.');
       return;
     }
 
@@ -142,15 +100,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const data = payload.data || {};
-      if (typeof data.token !== 'string' || !data.token || !data.user || !portalPath(data.user.role)) {
+      if (typeof data.token !== 'string' || !data.token || !data.user) {
+        showMessage('The server returned incomplete login details. Please contact your school administrator.');
+        return;
+      }
+
+      const destination = data.user.mustChangePassword
+        ? './change-password.html'
+        : portalPath(data.user.role);
+      if (!destination) {
         showMessage('The server returned incomplete login details. Please contact your school administrator.');
         return;
       }
 
       window.eduSession.setToken(data.token);
-      window.location.replace(data.user.mustChangePassword
-        ? './change-password.html'
-        : portalPath(data.user.role));
+      window.location.replace(destination);
     } catch (error) {
       showMessage(error.message || 'Unable to connect to the school server.');
     } finally {

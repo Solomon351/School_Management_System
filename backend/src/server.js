@@ -18,7 +18,7 @@ const usersRoute = require('./routes/users');
 const app = express();
 
 // TEMPORARY: restrict origins before launch
-app.use(cors({ origin: true }));
+app.use(cors({ origin: true, exposedHeaders: ['Retry-After'] }));
 // TEMPORARY: replace unsafe-inline with nonces before launch
 app.use(helmet({
   contentSecurityPolicy: {

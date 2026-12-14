@@ -164,4 +164,14 @@ the admin, target user, and time, but never the password.
 The shared password validator in `src/utils/passwords.js` also applies to
 admin-supplied passwords when creating student, teacher, and parent accounts.
 
+## Sessions and terms
+
+All session routes require an admin Bearer token and use the standard success
+and error response envelopes. `GET /api/v1/sessions` lists sessions newest
+first; `POST /api/v1/sessions` creates one; `GET /api/v1/sessions/:id` reads
+one; and `PATCH /api/v1/sessions/:id` edits its name and terms.
+`POST /api/v1/sessions/:id/current` makes a session current and switches off
+the previous current session atomically. Session names and the three ordered
+term date ranges are validated by the server. Sessions are not deleted.
+
 API errors use `{ "success": false, "message": "..." }`. Internal errors are reported without exposing stack traces.

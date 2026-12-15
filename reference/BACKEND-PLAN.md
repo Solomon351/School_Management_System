@@ -67,10 +67,15 @@ BUILD STAGES (one branch each, test before the next)
 [x] 1 Setup: /api/v1/health works
 [x] 2 Users, login, roles, first admin seed, change password
 [x] 3 Students, teachers, parents: create, list, edit, deactivate, automatic Student ID, temporary passwords
-[ ] 4 Sessions, terms, classes, subjects, class-subject assignments, enrolments
+[x] 4 Sessions, terms, classes, subjects, class-subject assignments, enrolments
 [ ] 5 Connect frontend pages one at a time and remove the demo blocks (search: TEMPORARY: remove before final merge)
 [ ] 6 Fees: fee items, bills, payments, arrears, receipts
 [ ] 7 Attendance, exams, scores (draft, submit, publish), broadsheet and report card calculations
 [ ] 8 Scratch cards and result checking, payment company, Buy Result Card
 [ ] 9 Assignments, timetable, notices, reports, settings
 [ ] 10 Promotion, teacher and parent and student portals, bulk import, audit logs
+
+Stage 4 sessions/terms routes implemented under `/api/v1/sessions` (admin only):
+`GET /sessions`, `POST /sessions`, `GET /sessions/:id`,
+`PATCH /sessions/:id`, and `POST /sessions/:id/current`. There is no delete
+route; making a session current atomically switches off the previous one.

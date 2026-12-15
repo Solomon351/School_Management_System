@@ -2,7 +2,7 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Rebuild signup CSS",
+			"label": "Rebuild CSS",
 			"type": "shell",
 			"command": "npm",
 			"args": [

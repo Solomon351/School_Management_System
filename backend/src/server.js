@@ -14,6 +14,7 @@ const studentsRoute = require('./routes/students');
 const teachersRoute = require('./routes/teachers');
 const parentsRoute = require('./routes/parents');
 const usersRoute = require('./routes/users');
+const sessionsRoute = require('./routes/sessions');
 
 const app = express();
 
@@ -39,6 +40,7 @@ app.use('/api/v1/students', studentsRoute);
 app.use('/api/v1/teachers', teachersRoute);
 app.use('/api/v1/parents', parentsRoute);
 app.use('/api/v1/users', usersRoute);
+app.use('/api/v1/sessions', sessionsRoute);
 
 mountStaticFolders(app);
 

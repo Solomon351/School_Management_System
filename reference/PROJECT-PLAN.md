@@ -32,7 +32,7 @@ A. FINISH THE SCREENS (current work)
 [ ] 9. Auto Student ID and password on Add Student
 [ ] 10. Admin Users screen (list + Add Admin)
 [ ] 11. Animation redesign: slow, professional, every admin page
-        except signup and login
+        except login
 [ ] 12. Dashboard: rename the Pending card to Unpaid, once Fees is merged
 [ ] 13. Every sidebar and dashboard link opens a real page
 
@@ -52,5 +52,4 @@ C. BACKEND AND LAUNCH
 [ ] Replace demo data page by page (search: TEMPORARY: remove before final merge)
 [ ] Payment company account, Buy Result Card page
 [ ] Move "My Results" to a public page outside the admin
-[ ] Remove signup.html
 [ ] Pitch and pricing sheet, first pilot school

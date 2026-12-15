@@ -1,0 +1,358 @@
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: .35rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .3rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  scrollbar-width: thin;
+}
+
+.settings-tab {
+  min-height: 2.75rem;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  padding: .65rem .9rem;
+  color: var(--color-muted);
+  font-size: .875rem;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 250ms ease, color 250ms ease, transform 250ms ease;
+}
+
+.settings-tab:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.settings-tab.is-active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.settings-tab:focus-visible,
+.settings-input:focus-visible,
+.settings-primary-button:focus-visible,
+.settings-secondary-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.settings-panel,
+.settings-content {
+  min-width: 0;
+}
+
+.settings-state {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  padding: 1.25rem;
+  color: var(--color-muted);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+}
+
+.settings-error {
+  border-color: rgb(220 38 38 / 25%);
+  background: rgb(220 38 38 / 5%);
+  color: var(--color-danger);
+}
+
+.settings-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .4rem;
+  color: var(--color-text);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.settings-input {
+  width: 100%;
+  min-height: 2.75rem;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-bg);
+  padding: .65rem .85rem;
+  color: var(--color-text);
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+textarea.settings-input {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.settings-input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 14%);
+}
+
+.settings-field-error {
+  color: var(--color-danger);
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+.settings-switch {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-bg);
+  padding: .65rem .85rem;
+}
+
+.settings-primary-button,
+.settings-secondary-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-input);
+  padding: .65rem 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
+}
+
+.settings-primary-button {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 8%);
+}
+
+.settings-primary-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.settings-secondary-button {
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+.settings-secondary-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.settings-primary-button:disabled,
+.settings-secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.settings-grading-frame {
+  display: block;
+  width: 100%;
+  min-height: 72rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+}
+
+.settings-admin-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+}
+
+.settings-admin-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.settings-admin-cards {
+  display: none;
+}
+
+.settings-admin-table th,
+.settings-admin-table td {
+  padding: .8rem .75rem;
+  vertical-align: middle;
+}
+
+.settings-admin-table thead {
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.settings-admin-table tbody tr + tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.settings-status {
+  display: inline-flex;
+  min-height: 1.6rem;
+  align-items: center;
+  border-radius: 999px;
+  padding: .15rem .55rem;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.settings-status-active {
+  background: rgb(22 163 74 / 10%);
+  color: #15803d;
+}
+
+.settings-status-inactive {
+  background: rgb(220 38 38 / 9%);
+  color: var(--color-danger);
+}
+
+.settings-dialog {
+  width: min(100% - 2rem, 38rem);
+  max-width: 38rem;
+  max-height: min(90dvh, 52rem);
+  overflow: hidden;
+}
+
+.settings-dialog::backdrop {
+  background: rgb(6 13 38 / 56%);
+  backdrop-filter: blur(2px);
+}
+
+.settings-dialog-body {
+  display: flex;
+  max-height: min(90dvh, 52rem);
+  flex-direction: column;
+}
+
+.settings-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .6rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-card);
+  padding: 1rem 1.25rem;
+}
+
+.settings-password-panel {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: 38rem;
+  margin-left: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  padding: 1.25rem;
+  box-shadow: 0 16px 40px rgb(15 23 42 / 18%);
+}
+
+@media (min-width: 761px) and (max-width: 1099px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .settings-layout {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .settings-tabs {
+    position: sticky;
+    top: 5.5rem;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .settings-tab {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .settings-tabs {
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+
+  .settings-tab {
+    scroll-snap-align: start;
+  }
+
+  .settings-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .settings-dialog-body {
+    height: 100%;
+    max-height: 100dvh;
+  }
+
+  .settings-dialog-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .settings-dialog-actions > button {
+    flex: 1 1 8rem;
+  }
+
+  .settings-password-panel {
+    right: .5rem;
+    bottom: .5rem;
+    left: .5rem;
+  }
+
+  .settings-admin-table-wrap {
+    display: none;
+  }
+
+  .settings-admin-cards {
+    display: grid;
+    gap: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-tab,
+  .settings-primary-button,
+  .settings-secondary-button {
+    transition: none;
+  }
+}

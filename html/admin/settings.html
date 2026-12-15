@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Settings – Educanize School Management</title>
+  <link rel="stylesheet" href="../../css/output.css">
+  <link rel="stylesheet" href="../../css/admin-settings.css">
+</head>
+<body class="flex min-h-screen min-w-0 bg-bg font-sans text-text antialiased transition-colors">
+  <div id="admin-sidebar"></div>
+  <main class="flex min-h-screen min-w-0 flex-1 flex-col">
+    <div id="admin-header"></div>
+    <section class="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8" data-settings-page>
+      <div class="mx-auto w-full max-w-7xl">
+        <div class="mb-5">
+          <h1 class="text-2xl font-bold tracking-tight text-text">Settings</h1>
+          <p class="mt-1 text-sm text-muted">Manage school details, IDs, grading, scratch cards, and administrators.</p>
+        </div>
+
+        <p id="settings-feedback" class="mb-4 hidden rounded-input border px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+        <div id="settings-demo-notice" class="mb-4 hidden rounded-input border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
+          TEMPORARY: remove before final merge. This page is using sample settings and admin users.
+        </div>
+
+        <div class="settings-layout">
+          <nav class="settings-tabs" role="tablist" aria-label="Settings sections">
+            <button type="button" class="settings-tab is-active" role="tab" id="tab-school" aria-controls="panel-school" aria-selected="true" data-settings-tab="school">School Profile</button>
+            <button type="button" class="settings-tab" role="tab" id="tab-ids" aria-controls="panel-ids" aria-selected="false" data-settings-tab="ids">ID Formats</button>
+            <button type="button" class="settings-tab" role="tab" id="tab-academics" aria-controls="panel-academics" aria-selected="false" data-settings-tab="academics">Academic Session &amp; Term</button>
+            <button type="button" class="settings-tab" role="tab" id="tab-grading" aria-controls="panel-grading" aria-selected="false" data-settings-tab="grading">Grading</button>
+            <button type="button" class="settings-tab" role="tab" id="tab-scratch" aria-controls="panel-scratch" aria-selected="false" data-settings-tab="scratch">Scratch Cards</button>
+            <button type="button" class="settings-tab" role="tab" id="tab-admins" aria-controls="panel-admins" aria-selected="false" data-settings-tab="admins">Admin Users</button>
+          </nav>
+
+          <div class="min-w-0">
+            <section id="panel-school" class="settings-panel" role="tabpanel" aria-labelledby="tab-school" data-settings-panel="school">
+              <div class="settings-state settings-loading" data-state="loading" role="status" aria-live="polite">Loading school profile…</div>
+              <div class="settings-state settings-empty hidden" data-state="empty" role="status" aria-live="polite">No school profile has been configured yet. Enter the school details below.</div>
+              <div class="settings-state settings-error hidden" data-state="error" role="alert"></div>
+              <div class="settings-content hidden">
+                <form id="school-form" class="space-y-4" novalidate>
+                  <article class="rounded-card border border-border bg-card p-5 shadow-sm sm:p-6">
+                    <div class="mb-5">
+                      <h2 class="text-base font-semibold">School Profile</h2>
+                      <p class="mt-1 text-sm text-muted">These details appear across school communications and reports.</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <label class="settings-field sm:col-span-2">School name <span aria-hidden="true" class="text-danger">*</span>
+                        <input name="name" type="text" maxlength="160" required autocomplete="organization" class="settings-input">
+                        <span class="settings-field-error" data-field-error="name"></span>
+                      </label>
+                      <label class="settings-field sm:col-span-2">Address
+                        <textarea name="address" rows="2" maxlength="500" autocomplete="street-address" class="settings-input"></textarea>
+                      </label>
+                      <label class="settings-field">Phone
+                        <input name="phone" type="tel" autocomplete="tel" class="settings-input">
+                      </label>
+                      <label class="settings-field">Email
+                        <input name="email" type="email" maxlength="254" autocomplete="email" class="settings-input">
+                      </label>
+                      <label class="settings-field sm:col-span-2">Motto
+                        <input name="motto" type="text" maxlength="240" class="settings-input">
+                      </label>
+                      <div class="settings-field sm:col-span-2">
+                        <label for="school-logo">School logo</label>
+                        <p class="text-xs font-normal text-muted">Image files only. Maximum file size: 2 MB.</p>
+                        <div class="mt-2 flex flex-wrap items-center gap-4">
+                          <img id="school-logo-preview" class="hidden h-16 w-16 rounded-input border border-border bg-bg object-contain p-1" alt="School logo preview">
+                          <input id="school-logo" name="logo" type="file" accept="image/*" class="settings-input file:mr-3 file:rounded-input file:border-0 file:bg-primary/10 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-primary">
+                        </div>
+                        <span class="settings-field-error" data-field-error="logo"></span>
+                      </div>
+                    </div>
+                    <div class="mt-6 flex justify-end border-t border-border pt-4">
+                      <button type="submit" class="settings-primary-button" data-save-button>Save School Profile</button>
+                    </div>
+                  </article>
+                </form>
+              </div>
+            </section>
+
+            <section id="panel-ids" class="settings-panel hidden" role="tabpanel" aria-labelledby="tab-ids" data-settings-panel="ids">
+              <div class="settings-state settings-loading" data-state="loading" role="status" aria-live="polite">Loading ID formats…</div>
+              <div class="settings-state settings-empty hidden" data-state="empty" role="status" aria-live="polite">ID formats are not available yet. Configure them below.</div>
+              <div class="settings-state settings-error hidden" data-state="error" role="alert"></div>
+              <div class="settings-content hidden">
+                <form id="ids-form" class="space-y-4" novalidate>
+                  <article class="rounded-card border border-border bg-card p-5 shadow-sm sm:p-6">
+                    <div class="mb-5">
+                      <h2 class="text-base font-semibold">Student ID</h2>
+                      <p class="mt-1 text-sm text-muted">Choose the format for newly created student IDs.</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                      <label class="settings-field">Prefix
+                        <input name="studentPrefix" type="text" maxlength="12" pattern="[A-Za-z]+" autocomplete="off" class="settings-input">
+                      </label>
+                      <label class="settings-switch sm:col-span-1">
+                        <span><span class="block text-sm font-semibold text-text">Include year</span><span class="mt-1 block text-xs text-muted">Add the current year to new IDs.</span></span>
+                        <input name="studentIncludeYear" type="checkbox" class="h-5 w-5 accent-primary">
+                      </label>
+                      <label class="settings-field">Number of digits
+                        <select name="studentDigits" class="settings-input">
+                          <option value="">Select digits</option>
+                          <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                          <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+                        </select>
+                      </label>
+                      <label class="settings-field">Separator
+                        <select name="studentSeparator" class="settings-input">
+                          <option value="">None</option><option value="/">Slash (/)</option><option value="-">Hyphen (-)</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="mt-4 rounded-input bg-bg px-4 py-3 text-sm">
+                      <span class="font-semibold">Next student number from server:</span>
+                      <span id="next-student-number" class="ml-1 font-mono text-primary">—</span>
+                      <span class="mt-1 block text-xs text-muted">Example returned by server: <span id="student-example" class="font-mono">—</span></span>
+                    </div>
+                  </article>
+
+                  <article class="rounded-card border border-border bg-card p-5 shadow-sm sm:p-6">
+                    <div class="mb-5">
+                      <h2 class="text-base font-semibold">Staff ID</h2>
+                      <p class="mt-1 text-sm text-muted">Choose the format for newly created staff IDs.</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                      <label class="settings-field">Prefix
+                        <input name="staffPrefix" type="text" maxlength="12" pattern="[A-Za-z]+" autocomplete="off" class="settings-input">
+                      </label>
+                      <label class="settings-field">Number of digits
+                        <select name="staffDigits" class="settings-input">
+                          <option value="">Select digits</option>
+                          <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                          <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+                        </select>
+                      </label>
+                      <label class="settings-field">Separator
+                        <select name="staffSeparator" class="settings-input">
+                          <option value="">None</option><option value="/">Slash (/)</option><option value="-">Hyphen (-)</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="mt-4 rounded-input bg-bg px-4 py-3 text-sm">
+                      <span class="font-semibold">Next staff number from server:</span>
+                      <span id="next-staff-number" class="ml-1 font-mono text-primary">—</span>
+                      <span class="mt-1 block text-xs text-muted">Example returned by server: <span id="staff-example" class="font-mono">—</span></span>
+                    </div>
+                  </article>
+
+                  <p class="rounded-input border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning">
+                    Changing the format affects NEW IDs only. Existing IDs never change. IDs are numbered automatically in order and are never reused.
+                  </p>
+                  <div class="flex justify-end border-t border-border pt-4">
+                    <button type="submit" class="settings-primary-button" data-save-button>Save ID Formats</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <section id="panel-academics" class="settings-panel hidden" role="tabpanel" aria-labelledby="tab-academics" data-settings-panel="academics">
+              <div class="settings-state settings-loading" data-state="loading" role="status" aria-live="polite">Loading current session and term…</div>
+              <div class="settings-state settings-empty hidden" data-state="empty" role="status" aria-live="polite">The server has not set a current academic session and term.</div>
+              <div class="settings-state settings-error hidden" data-state="error" role="alert"></div>
+              <div class="settings-content hidden">
+                <article class="rounded-card border border-border bg-card p-5 shadow-sm sm:p-6">
+                  <div class="mb-5">
+                    <h2 class="text-base font-semibold">Current Academic Session</h2>
+                    <p class="mt-1 text-sm text-muted">Session and term are managed in Academics, not here.</p>
+                  </div>
+                  <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="rounded-input bg-bg p-4"><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Session</dt><dd id="current-session" class="mt-1 text-lg font-semibold">—</dd></div>
+                    <div class="rounded-input bg-bg p-4"><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Current term</dt><dd id="current-term" class="mt-1 text-lg font-semibold">—</dd></div>
+                  </dl>
+                  <a href="./academics.html" class="mt-5 inline-flex min-h-11 items-center justify-center rounded-input border border-border bg-card px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-primary hover:text-primary">Manage sessions in Academics</a>
+                  <p class="mt-4 text-xs text-muted">This section is read-only. Sessions are not created here.</p>
+                </article>
+              </div>
+            </section>
+
+            <section id="panel-grading" class="settings-panel hidden" role="tabpanel" aria-labelledby="tab-grading" data-settings-panel="grading">
+              <div class="settings-state settings-loading" data-state="loading" role="status" aria-live="polite">Loading grading rules…</div>
+              <div class="settings-state settings-empty hidden" data-state="empty" role="status" aria-live="polite">Grading rules are not available from the server yet.</div>
+              <div class="settings-state settings-error hidden" data-state="error" role="alert"></div>
+              <div class="settings-content hidden">
+                <div id="grading-embed-notice" class="mb-3 hidden rounded-input border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
+                  TEMPORARY: remove before final merge. The existing grading page is embedded; its fields and validation are not duplicated here.
+                </div>
+                <iframe id="grading-frame" class="settings-grading-frame" title="Grading settings" loading="lazy"></iframe>
+              </div>
+            </section>
+
+            <section id="panel-scratch" class="settings-panel hidden" role="tabpanel" aria-labelledby="tab-scratch" data-settings-panel="scratch">
+              <div class="settings-state settings-loading" data-state="loading" role="status" aria-live="polite">Loading scratch-card settings…</div>
+              <div class="settings-state settings-empty hidden" data-state="empty" role="status" aria-live="polite">Scratch-card settings are not configured yet. Enter the values below.</div>
+              <div class="settings-state settings-error hidden" data-state="error" role="alert"></div>
+              <div class="settings-content hidden">
+                <form id="scratch-form" class="space-y-4" novalidate>
+                  <article class="rounded-card border border-border bg-card p-5 shadow-sm sm:p-6">
+                    <div class="mb-5">
+                      <h2 class="text-base font-semibold">Scratch Cards</h2>
+                      <p class="mt-1 text-sm text-muted">Set the purchase price and card/batch limits.</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <label class="settings-field">Price per card (₦)
+                        <input name="priceNaira" type="number" min="0" step="0.01" inputmode="decimal" class="settings-input">
+                        <span class="text-xs font-normal text-muted">Whole naira; sent to the server as whole kobo.</span>
+                      </label>
+                      <label class="settings-field">Uses per card
+                        <input name="usesPerCard" type="number" min="1" step="1" class="settings-input">
+                      </label>
+                      <label class="settings-field">PIN length
+                        <input name="pinLength" type="number" min="1" step="1" class="settings-input">
+                      </label>
+                      <label class="settings-field">Maximum cards per batch
+                        <input name="maxCardsPerBatch" type="number" min="1" step="1" class="settings-input">
+                      </label>
+                    </div>
+                    <div class="mt-6 flex justify-end border-t border-border pt-4">
+                      <button type="submit" class="settings-primary-button" data-save-button>Save Scratch-card Settings</button>
+                    </div>
+                  </article>
+                </form>
+              </div>
+            </section>
+
+            <section id="panel-admins" class="settings-panel hidden" role="tabpanel" aria-labelledby="tab-admins" data-settings-panel="admins">
+              <div class="settings-state settings-loading" data-state="loading" role="status" aria-live="polite">Loading admin users…</div>
+              <div class="settings-state settings-empty hidden" data-state="empty" role="status" aria-live="polite">No admin users were returned by the server.</div>
+              <div class="settings-state settings-error hidden" data-state="error" role="alert"></div>
+              <div class="settings-content hidden">
+                <article class="rounded-card border border-border bg-card p-5 shadow-sm sm:p-6">
+                  <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <h2 class="text-base font-semibold">Admin Users</h2>
+                      <p class="mt-1 text-sm text-muted">Accounts can be deactivated and reactivated, but never deleted.</p>
+                    </div>
+                    <button id="open-add-admin" type="button" class="settings-primary-button">Add Admin</button>
+                  </div>
+                  <label class="settings-field mb-4 max-w-md">Search admins
+                    <input id="admin-search" type="search" placeholder="Search name, email or login ID" class="settings-input">
+                  </label>
+                  <p id="self-deactivation-note" class="mb-4 rounded-input border border-warning/30 bg-warning/10 px-3 py-2.5 text-sm text-warning">You cannot deactivate your own account.</p>
+                  <p id="admins-empty" class="hidden rounded-input bg-bg px-4 py-6 text-center text-sm text-muted" role="status">No administrators match this search.</p>
+                  <div id="admin-user-list" class="settings-admin-list" aria-live="polite"></div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <dialog id="settings-confirm-dialog" class="settings-dialog rounded-card border border-border bg-card p-0 text-text shadow-xl" aria-labelledby="settings-confirm-title">
+        <div class="settings-dialog-body">
+          <div class="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">
+            <h2 id="settings-confirm-title" class="text-xl font-bold">Confirm changes</h2>
+            <p id="settings-confirm-message" class="mt-2 text-sm text-muted"></p>
+          </div>
+          <div class="settings-dialog-actions">
+            <button id="settings-confirm-cancel" type="button" class="settings-secondary-button">Cancel</button>
+            <button id="settings-confirm-accept" type="button" class="settings-primary-button">Confirm</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog id="admin-dialog" class="settings-dialog rounded-card border border-border bg-card p-0 text-text shadow-xl" aria-labelledby="admin-dialog-title">
+        <form id="admin-form" class="settings-dialog-body" novalidate>
+          <div class="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">
+            <div class="mb-5 flex items-start justify-between gap-4">
+              <div><h2 id="admin-dialog-title" class="text-xl font-bold">Add Admin</h2><p class="mt-1 text-sm text-muted">Create an administrator login.</p></div>
+              <button id="admin-dialog-close" type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-input text-muted hover:bg-bg" aria-label="Close form">✕</button>
+            </div>
+            <p id="admin-form-error" class="mb-4 hidden rounded-input border border-danger/30 bg-danger/5 px-3 py-2.5 text-sm text-danger" role="alert"></p>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label class="settings-field">First name <span class="text-danger">*</span><input name="firstName" required autocomplete="given-name" class="settings-input"></label>
+              <label class="settings-field">Last name <span class="text-danger">*</span><input name="lastName" required autocomplete="family-name" class="settings-input"></label>
+              <label class="settings-field sm:col-span-2">Email <span class="text-danger">*</span><input name="email" type="email" required autocomplete="email" class="settings-input"></label>
+              <label class="settings-field sm:col-span-2">Phone <span class="text-danger">*</span><input name="phone" type="tel" required autocomplete="tel" placeholder="08012345678 or +2348012345678" class="settings-input"><span class="text-xs font-normal text-muted">Use 08012345678 or +2348012345678.</span></label>
+            </div>
+            <fieldset class="mt-5 space-y-3">
+              <legend class="mb-2 text-sm font-semibold">Temporary password</legend>
+              <label class="flex min-h-11 items-center gap-3 text-sm"><input type="radio" name="passwordMode" value="generate" checked class="accent-primary">Generate a temporary password</label>
+              <label class="flex min-h-11 items-center gap-3 text-sm"><input type="radio" name="passwordMode" value="typed" class="accent-primary">Type a password</label>
+              <label id="typed-password-field" class="settings-field hidden">Password
+                <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="64" class="settings-input">
+                <span class="text-xs font-normal text-muted">8–64 characters, not only spaces, at most 72 bytes, not common, and not the login ID or email.</span>
+              </label>
+            </fieldset>
+          </div>
+          <div class="settings-dialog-actions">
+            <button id="admin-dialog-cancel" type="button" class="settings-secondary-button">Cancel</button>
+            <button id="admin-form-submit" type="submit" class="settings-primary-button">Create Admin</button>
+          </div>
+        </form>
+      </dialog>
+
+      <section id="temporary-password-panel" class="settings-password-panel hidden" aria-labelledby="temporary-password-title">
+        <div>
+          <h2 id="temporary-password-title" class="text-base font-semibold">Admin login created</h2>
+          <p class="mt-1 text-sm text-muted">Shown once. Copy it now.</p>
+        </div>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <p><span class="text-xs font-semibold uppercase text-muted">Login ID</span><br><span id="created-login" class="break-all font-mono font-semibold"></span></p>
+          <p><span class="text-xs font-semibold uppercase text-muted">Temporary password</span><br><span id="created-password" class="break-all font-mono font-semibold"></span></p>
+        </div>
+        <button id="copy-temporary-password" type="button" class="settings-secondary-button mt-4">Copy</button>
+      </section>
+    </section>
+    <div id="site-footer"></div>
+  </main>
+
+  <script src="../../js/footer.js"></script>
+  <script src="../../js/session.js"></script>
+  <script src="../../js/admin-layout.js"></script>
+  <script src="../../js/settings-api.js"></script>
+  <script src="../../js/admin-settings.js"></script>
+</body>
+</html>

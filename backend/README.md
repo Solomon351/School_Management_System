@@ -175,3 +175,14 @@ the previous current session atomically. Session names and the three ordered
 term date ranges are validated by the server. Sessions are not deleted.
 
 API errors use `{ "success": false, "message": "..." }`. Internal errors are reported without exposing stack traces.
+
+## Subjects
+
+All subject routes require an admin Bearer token. `GET /api/v1/subjects`
+lists subjects alphabetically and optionally filters by `?status=active` or
+`?status=inactive`; `POST /api/v1/subjects` creates one;
+`GET /api/v1/subjects/:id` reads one; `PATCH /api/v1/subjects/:id` edits its
+name; unrelated fields in create and name-update requests are ignored.
+Subject names are trimmed, uppercased, and unique case-insensitively;
+`PATCH /api/v1/subjects/:id/status` activates or deactivates them. Subjects
+are deactivated rather than deleted.

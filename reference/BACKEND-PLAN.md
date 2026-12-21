@@ -41,7 +41,7 @@ teachers       user, staffId, names, phone, email, status
 parents        user, names, relationship, phone, email, address, children
 sessions       name (2026/2027), terms (First, Second, Third with dates), isCurrent
 classes        name (SS1), arm (A), level (primary, junior, senior), formTeacher, session
-subjects       name, code, level
+subjects       name, code (optional), status. No level: a subject is taught at a level through its class assignments.
 classSubjects  class + subject + teacher, per session
 enrolments     student + session + class + status. This is how promotion works: records are stamped with session, term and class. Nothing is copied or moved.
 settings       school profile, student ID format (prefix, includeYear, digits, separator), grading per level (scoreParts, gradingScale, passMark, promotionAverage, thirdTermRule, reportOptions)
@@ -79,3 +79,4 @@ Stage 4 sessions/terms routes implemented under `/api/v1/sessions` (admin only):
 `GET /sessions`, `POST /sessions`, `GET /sessions/:id`,
 `PATCH /sessions/:id`, and `POST /sessions/:id/current`. There is no delete
 route; making a session current atomically switches off the previous one.
+[] Scratch card rules: one use only. A card stays "available" until a result has been successfully delivered. Wrong PIN, wrong serial number, wrong Student ID, unpublished results and server or network errors do NOT use the card. The card is marked "used" in the same atomic step that returns the result, and is then tied to that student, session and term. Failed attempts are limited per serial number and per IP address. PINs are 12 random digits made by the server, shown once and stored only as a hash.

@@ -196,3 +196,13 @@ classes alphabetically and optionally filters by `?status=active`,
 name or level; and `PATCH /api/v1/classes/:id/status` activates or deactivates
 it. Class names are trimmed, uppercased, and unique case-insensitively.
 Classes are deactivated rather than deleted.
+
+## Class-Subject Assignments
+
+All class-subject routes require an admin Bearer token. `POST
+/api/v1/class-subjects` assigns an active class and subject; `GET
+/api/v1/class-subjects` lists assignments with optional class, subject, and
+status filters; `GET /api/v1/class-subjects/:id` reads one; and `PATCH
+/api/v1/class-subjects/:id/status` activates or deactivates an assignment.
+Class-subject pairs are unique; inactive assignments should be reactivated
+rather than recreated.

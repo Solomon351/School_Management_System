@@ -17,6 +17,7 @@ const usersRoute = require('./routes/users');
 const sessionsRoute = require('./routes/sessions');
 const subjectsRoute = require('./routes/subjects');
 const classesRoute = require('./routes/classes');
+const classSubjectsRoute = require('./routes/classSubjects');
 
 const app = express();
 
@@ -45,6 +46,7 @@ app.use('/api/v1/users', usersRoute);
 app.use('/api/v1/sessions', sessionsRoute);
 app.use('/api/v1/subjects', subjectsRoute);
 app.use('/api/v1/classes', classesRoute);
+app.use('/api/v1/class-subjects', classSubjectsRoute);
 
 mountStaticFolders(app);
 

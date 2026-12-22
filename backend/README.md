@@ -186,3 +186,13 @@ name; unrelated fields in create and name-update requests are ignored.
 Subject names are trimmed, uppercased, and unique case-insensitively;
 `PATCH /api/v1/subjects/:id/status` activates or deactivates them. Subjects
 are deactivated rather than deleted.
+
+## Classes
+
+All class routes require an admin Bearer token. `GET /api/v1/classes` lists
+classes alphabetically and optionally filters by `?status=active`,
+`?status=inactive`, or `?level=JSS1`; `POST /api/v1/classes` creates one;
+`GET /api/v1/classes/:id` reads one; `PATCH /api/v1/classes/:id` edits its
+name or level; and `PATCH /api/v1/classes/:id/status` activates or deactivates
+it. Class names are trimmed, uppercased, and unique case-insensitively.
+Classes are deactivated rather than deleted.
